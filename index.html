@@ -717,6 +717,7 @@
         <button type="button" class="pill-btn" data-type="3" onclick="setTopicFilter(3)">題型 3：代數式求值</button>
         <button type="button" class="pill-btn" data-type="4" onclick="setTopicFilter(4)">題型 4：拆分複合底數</button>
         <button type="button" class="pill-btn" data-type="5" onclick="setTopicFilter(5)">題型 5：I / II / III 必須正確</button>
+        <button type="button" class="pill-btn" data-type="6" onclick="setTopicFilter(6)">題型 6：基礎指數律與同類項</button>
       </div>
     </section>
 
@@ -1463,6 +1464,329 @@
       };
     }
 
+    /**
+     * TYPE 6: 基礎指數律與同類項
+     * Generates 8 sub-patterns inspired by foundational DSE / worksheet drills:
+     *  1. Coefficient * index product: c1 * v^p * (c2 * v^r) [default c2 = 1 or >1]
+     *  2. Coefficient / index quotient: (c1 * v^p) / (c2 * v^r)
+     *  3. Power of a power: (v^p)^r
+     *  4. Power of a product: (c * v^p)^r
+     *  5. Like-terms addition/subtraction vs. index laws: c1 * v^p +/- c2 * v^p
+     *  6. Left-to-right mixed divide & multiply chain: v^p / v^r * v^s
+     *  7. Power of a quotient with denominator index: (v^p / w^r)^s
+     *  8. Negative fraction raised to even or odd power: (-1 / (c * v^p))^e
+     */
+    function generateType6() {
+      const subPattern = randInt(1, 8);
+      const letters = ['A', 'B', 'C', 'D'];
+      const distractorSet = new Set();
+
+      let title = '基礎指數律與同類項';
+      let stemHtml = '';
+      let correctHtml = '';
+      let solutionHtml = '';
+
+      const addTrap = (html) => {
+        if (html && html !== correctHtml) {
+          distractorSet.add(html);
+        }
+      };
+
+      if (subPattern === 1) {
+        // Sub-pattern 1: Coefficient * index product (e.g., 2a^3 * a^4 or 3a^3 * 2a^5)
+        const vChar = pick(['a', 'x', 'm', 'y']);
+        const v = `<span class="math-var">${vChar}</span>`;
+        const c1 = randInt(2, 6);
+        const useSecondCoeff = Math.random() < 0.35;
+        const c2 = useSecondCoeff ? randInt(2, 4) : 1;
+        const p = randInt(2, 6);
+        const r = randInt(2, 6);
+
+        const totalCoeff = c1 * c2;
+        const sumExp = p + r;
+        const prodExp = p * r;
+
+        const exprHtml = useSecondCoeff
+          ? `${c1}${htmlPow(v, p)} &times; ${c2}${htmlPow(v, r)}`
+          : `${c1}${htmlPow(v, p)} &times; ${htmlPow(v, r)}`;
+
+        correctHtml = `${totalCoeff}${htmlPow(v, sumExp)}`;
+
+        // Realistic traps: multiplying exponents, adding coefficients when c2>1, forgetting c1
+        addTrap(`${totalCoeff}${htmlPow(v, prodExp)}`);
+        addTrap(`${c1}${htmlPow(v, sumExp)}`);
+        if (useSecondCoeff) {
+          addTrap(`${c1 + c2}${htmlPow(v, sumExp)}`);
+          addTrap(`${c1 + c2}${htmlPow(v, prodExp)}`);
+        } else {
+          addTrap(`${totalCoeff}${htmlPow(v, Math.abs(p - r) || 1)}`);
+          addTrap(`${totalCoeff}${htmlPow(v, sumExp + 1)}`);
+        }
+
+        title = '基礎指數律：同底數相乘與係數相乘';
+        stemHtml = `<p>化簡 <span class="dse-math">${exprHtml}</span>：</p>`;
+        solutionHtml = `
+          <div class="dse-math">
+            <div class="sol-step">${exprHtml} = (${c1}${useSecondCoeff ? ` &times; ${c2}` : ''}) &middot; ${v}<sup>${p} + ${r}</sup></div>
+            <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+          </div>
+          <div class="trap-note">
+            <strong>文憑試常見陷阱：</strong>同底數相乘時，<strong>指數相加</strong>（${p} + ${r} = ${sumExp}），切勿將指數相乘（${p} &times; ${r} = ${prodExp}）；係數則正常相乘${useSecondCoeff ? `（${c1} &times; ${c2} = ${totalCoeff}）` : ''}。
+          </div>
+        `;
+      } else if (subPattern === 2) {
+        // Sub-pattern 2: Coefficient / index quotient (e.g., 8b^8 / 2b^2)
+        const vChar = pick(['b', 'x', 'y', 'n']);
+        const v = `<span class="math-var">${vChar}</span>`;
+        const c2 = randInt(2, 5);
+        const mult = randInt(2, 5);
+        const c1 = c2 * mult;
+        const r = randInt(2, 4);
+        const p = r + randInt(2, 6);
+
+        const diffExp = p - r;
+        const quotExp = Math.max(2, Math.floor(p / r));
+        const exprHtml = `${c1}${htmlPow(v, p)} &divide; ${c2}${htmlPow(v, r)}`;
+        correctHtml = `${mult}${htmlPow(v, diffExp)}`;
+
+        // Realistic traps: dividing exponents instead of subtracting, adding exponents, subtracting coefficients
+        addTrap(`${mult}${htmlPow(v, quotExp)}`);
+        addTrap(`${mult}${htmlPow(v, p + r)}`);
+        addTrap(`${c1 - c2}${htmlPow(v, diffExp)}`);
+        addTrap(`${c1}${htmlPow(v, diffExp)}`);
+
+        title = '基礎指數律：同底數相除與係數相除';
+        stemHtml = `<p>化簡 <span class="dse-math">${exprHtml}</span>：</p>`;
+        solutionHtml = `
+          <div class="dse-math">
+            <div class="sol-step">${exprHtml} = (${c1} &divide; ${c2}) &middot; ${v}<sup>${p} − ${r}</sup></div>
+            <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+          </div>
+          <div class="trap-note">
+            <strong>文憑試常見陷阱：</strong>同底數相除時，<strong>指數相減</strong>（${p} − ${r} = ${diffExp}），不可把指數相除或相加；係數則相除得 ${c1} &divide; ${c2} = ${mult}。
+          </div>
+        `;
+      } else if (subPattern === 3) {
+        // Sub-pattern 3: Power of a power (e.g., (m^2)^6)
+        const vChar = pick(['m', 'x', 'a', 'k']);
+        const v = `<span class="math-var">${vChar}</span>`;
+        const p = randInt(2, 5);
+        const r = randInt(3, 6);
+
+        const prodExp = p * r;
+        const sumExp = p + r;
+        const exprHtml = `(${htmlPow(v, p)})<sup>${r}</sup>`;
+        correctHtml = htmlPow(v, prodExp);
+
+        // Realistic traps: adding exponents instead of multiplying, off-by-one, squaring/cubing weirdly
+        addTrap(htmlPow(v, sumExp));
+        addTrap(htmlPow(v, prodExp + p));
+        addTrap(htmlPow(v, Math.abs(p - r) || 1));
+        addTrap(htmlPow(v, prodExp * 2));
+
+        title = '基礎指數律：冪的乘方';
+        stemHtml = `<p>化簡 <span class="dse-math">${exprHtml}</span>：</p>`;
+        solutionHtml = `
+          <div class="dse-math">
+            <div class="sol-step">${exprHtml} = ${v}<sup>${p} &times; ${r}</sup></div>
+            <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+          </div>
+          <div class="trap-note">
+            <strong>文憑試常見陷阱：</strong>運用 <span class="dse-math-sm">(<i>u</i><sup><i>p</i></sup>)<sup><i>r</i></sup> = <i>u</i><sup><i>pr</i></sup></span>，指數應<strong>相乘</strong>（${p} &times; ${r} = ${prodExp}），切勿誤算為相加（${p} + ${r} = ${sumExp}）。
+          </div>
+        `;
+      } else if (subPattern === 4) {
+        // Sub-pattern 4: Power of a product (e.g., (4n)^3)
+        const vChar = pick(['n', 'x', 'a', 'y']);
+        const v = `<span class="math-var">${vChar}</span>`;
+        const c = randInt(2, 5);
+        const p = pick([1, 2, 3]);
+        const r = pick([2, 3]);
+
+        const cPow = Math.pow(c, r);
+        const vExp = p * r;
+        const exprHtml = `(${c}${htmlPow(v, p)})<sup>${r}</sup>`;
+        correctHtml = `${cPow}${htmlPow(v, vExp)}`;
+
+        // Realistic traps: forgetting to raise coefficient to r, multiplying c*r instead of c^r, adding p+r
+        addTrap(`${c}${htmlPow(v, vExp)}`);
+        addTrap(`${c * r}${htmlPow(v, vExp)}`);
+        addTrap(`${cPow}${htmlPow(v, p + r)}`);
+        addTrap(`${c}${htmlPow(v, p + r)}`);
+
+        title = '基礎指數律：積的乘方';
+        stemHtml = `<p>化簡 <span class="dse-math">${exprHtml}</span>：</p>`;
+        solutionHtml = `
+          <div class="dse-math">
+            <div class="sol-step">${exprHtml} = ${c}<sup>${r}</sup> &middot; (${htmlPow(v, p)})<sup>${r}</sup></div>
+            <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+          </div>
+          <div class="trap-note">
+            <strong>文憑試常見陷阱：</strong>括號外的指數 ${r} 必須同時作用於常數系數（${c}<sup>${r}</sup> = ${cPow}）與變數（${p} &times; ${r} = ${vExp}），不可只把變數乘方而漏了系數。
+          </div>
+        `;
+      } else if (subPattern === 5) {
+        // Sub-pattern 5: Like-terms addition/subtraction vs. index laws (e.g., 10x^3 + 15x^3)
+        const vChar = pick(['x', 'a', 'y', 'm']);
+        const v = `<span class="math-var">${vChar}</span>`;
+        const expVal = randInt(2, 5);
+        const isMinus = Math.random() < 0.35;
+
+        let c1, c2;
+        if (isMinus) {
+          c2 = randInt(2, 9);
+          c1 = c2 + randInt(3, 12);
+        } else {
+          c1 = randInt(4, 15);
+          c2 = randInt(5, 18);
+        }
+
+        const combCoeff = isMinus ? (c1 - c2) : (c1 + c2);
+        const opSymbol = isMinus ? '−' : '+';
+        const exprHtml = `${c1}${htmlPow(v, expVal)} ${opSymbol} ${c2}${htmlPow(v, expVal)}`;
+        correctHtml = `${combCoeff}${htmlPow(v, expVal)}`;
+
+        // Realistic traps: adding/doubling exponents (like index multiplication), multiplying coefficients
+        addTrap(`${combCoeff}${htmlPow(v, expVal * 2)}`);
+        addTrap(`${combCoeff}${htmlPow(v, expVal + 1)}`);
+        addTrap(`${c1 * c2}${htmlPow(v, expVal)}`);
+        addTrap(`${combCoeff}${htmlPow(v, expVal * 2)}`);
+
+        title = '同類項合併與指數律分辨';
+        stemHtml = `<p>化簡 <span class="dse-math">${exprHtml}</span>：</p>`;
+        solutionHtml = `
+          <div class="dse-math">
+            <div class="sol-step">${exprHtml} = (${c1} ${opSymbol} ${c2})${htmlPow(v, expVal)}</div>
+            <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+          </div>
+          <div class="trap-note">
+            <strong>文憑試常見陷阱：</strong>這是<strong>同類項${isMinus ? '相減' : '相加'}</strong>，不是同底數相乘！合併同類項時，<strong>底數及指數保持不變</strong>（仍為 ${htmlPow(v, expVal)}），只將系數${isMinus ? '相減' : '相加'}。
+          </div>
+        `;
+      } else if (subPattern === 6) {
+        // Sub-pattern 6: Left-to-right mixed divide & multiply chain (e.g., y^12 / y^4 * y^2)
+        const vChar = pick(['y', 'x', 'a', 'b']);
+        const v = `<span class="math-var">${vChar}</span>`;
+        const r = randInt(2, 5);
+        const s = randInt(2, 5);
+        const p = r + randInt(4, 8);
+
+        // Left-to-right: (p - r) + s
+        const correctExp = p - r + s;
+        // Wrong grouping trap: p - (r + s)
+        const wrongGroupExp = p - (r + s);
+
+        const exprHtml = `${htmlPow(v, p)} &divide; ${htmlPow(v, r)} &times; ${htmlPow(v, s)}`;
+        correctHtml = htmlPow(v, correctExp);
+
+        addTrap(htmlPow(v, wrongGroupExp));
+        addTrap(htmlPow(v, p + r + s));
+        addTrap(htmlPow(v, p - r - s));
+        addTrap(htmlPow(v, correctExp + 2));
+
+        title = '基礎指數律：乘除混合由左至右運算';
+        stemHtml = `<p>化簡 <span class="dse-math">${exprHtml}</span>：</p>`;
+        solutionHtml = `
+          <div class="dse-math">
+            <div class="sol-step">${exprHtml} = ${htmlPow(v, `${p} − ${r}`)} &times; ${htmlPow(v, s)}</div>
+            <div class="sol-step sol-indent">= ${htmlPow(v, p - r)} &times; ${htmlPow(v, s)}</div>
+            <div class="sol-step sol-indent">= ${htmlPow(v, `${p - r} + ${s}`)}</div>
+            <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+          </div>
+          <div class="trap-note">
+            <strong>文憑試常見陷阱：</strong>乘除混合須<strong>由左至右</strong>逐步運算，先算 ${htmlPow(v, p)} &divide; ${htmlPow(v, r)} = ${htmlPow(v, p - r)}，再乘以 ${htmlPow(v, s)} 得 ${correctExp}；切勿先算 ${htmlPow(v, r)} &times; ${htmlPow(v, s)} 再用 ${p} 減去它（${wrongGroupExp}）。
+          </div>
+        `;
+      } else if (subPattern === 7) {
+        // Sub-pattern 7: Power of a quotient with denominator index (e.g., (a / b^2)^6)
+        const varPairs = [['a', 'b'], ['x', 'y'], ['m', 'n'], ['p', 'q']];
+        const [c1, c2] = pick(varPairs);
+        const v1 = `<span class="math-var">${c1}</span>`;
+        const v2 = `<span class="math-var">${c2}</span>`;
+
+        const p = pick([1, 2, 3]);
+        const r = randInt(2, 4);
+        const s = randInt(3, 6);
+
+        const numExp = p * s;
+        const denExp = r * s;
+        const innerFrac = htmlFrac(htmlPow(v1, p), htmlPow(v2, r));
+        const exprHtml = `(${innerFrac})<sup>${s}</sup>`;
+        correctHtml = htmlFrac(htmlPow(v1, numExp), htmlPow(v2, denExp));
+
+        // Realistic traps: forgetting to multiply denominator exponent r*s, adding r+s, flipping
+        addTrap(htmlFrac(htmlPow(v1, numExp), htmlPow(v2, r)));
+        addTrap(htmlFrac(htmlPow(v1, numExp), htmlPow(v2, r + s)));
+        addTrap(htmlFrac(htmlPow(v1, p + s), htmlPow(v2, denExp)));
+        addTrap(htmlFrac(htmlPow(v1, p), htmlPow(v2, denExp)));
+
+        title = '基礎指數律：商的乘方';
+        stemHtml = `<p>化簡 <span class="dse-math">${exprHtml}</span>：</p>`;
+        solutionHtml = `
+          <div class="dse-math">
+            <div class="sol-step">${exprHtml} = ${htmlFrac(`(${htmlPow(v1, p)})<sup>${s}</sup>`, `(${htmlPow(v2, r)})<sup>${s}</sup>`)}</div>
+            <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+          </div>
+          <div class="trap-note">
+            <strong>文憑試常見陷阱：</strong>分數整體乘方時，分子與分母的原有指數<strong>均須乘以 ${s}</strong>（分母指數為 ${r} &times; ${s} = ${denExp}），切勿保留原有的 ${htmlPow(v2, r)}。
+          </div>
+        `;
+      } else {
+        // Sub-pattern 8: Negative fraction raised to an even or odd power (e.g., (-1 / (3m))^4)
+        const vChar = pick(['m', 'x', 'a', 'n']);
+        const v = `<span class="math-var">${vChar}</span>`;
+        const c = randInt(2, 4);
+        const p = pick([1, 2]);
+        const e = pick([2, 3, 4]);
+        const isEven = (e % 2 === 0);
+
+        const cPow = Math.pow(c, e);
+        const vExp = p * e;
+
+        const baseFrac = htmlFrac('−1', `${c}${htmlPow(v, p)}`);
+        const exprHtml = `(${baseFrac})<sup>${e}</sup>`;
+
+        const signPrefix = isEven ? '' : '−';
+        correctHtml = htmlFrac(`${signPrefix}1`, `${cPow}${htmlPow(v, vExp)}`);
+
+        // Realistic traps: wrong sign (even vs odd), forgetting to raise c to e, multiplying c*e instead of c^e
+        const oppSign = isEven ? '−' : '';
+        addTrap(htmlFrac(`${oppSign}1`, `${cPow}${htmlPow(v, vExp)}`));
+        addTrap(htmlFrac(`${signPrefix}1`, `${c}${htmlPow(v, vExp)}`));
+        addTrap(htmlFrac(`${signPrefix}1`, `${c * e}${htmlPow(v, vExp)}`));
+        addTrap(htmlFrac(`${signPrefix}1`, `${cPow}${htmlPow(v, p + e)}`));
+
+        title = '基礎指數律：負分數的偶次與奇次乘方';
+        stemHtml = `<p>化簡 <span class="dse-math">${exprHtml}</span>：</p>`;
+        solutionHtml = `
+          <div class="dse-math">
+            <div class="sol-step">${exprHtml} = ${htmlFrac(`(−1)<sup>${e}</sup>`, `(${c}${htmlPow(v, p)})<sup>${e}</sup>`)}</div>
+            <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+          </div>
+          <div class="trap-note">
+            <strong>文憑試常見陷阱：</strong>負數的<strong>${isEven ? '偶數次方為正' : '奇數次方為負'}</strong>（(−1)<sup>${e}</sup> = ${signPrefix}1）；同時分母常數須計算 ${c}<sup>${e}</sup> = ${cPow}，變數指數為 ${p} &times; ${e} = ${vExp}。
+          </div>
+        `;
+      }
+
+      const distractors = Array.from(distractorSet).slice(0, 3);
+      const rawOptions = shuffleArray([
+        { html: correctHtml, isCorrect: true },
+        ...distractors.map(h => ({ html: h, isCorrect: false }))
+      ]);
+
+      const correctLetter = letters[rawOptions.findIndex(o => o.isCorrect)];
+
+      return {
+        type: 6,
+        title,
+        stemHtml,
+        options: rawOptions.map((o, idx) => ({ letter: letters[idx], html: o.html })),
+        correctLetter,
+        solutionHtml
+      };
+    }
+
     // =========================================================================
     // UI RENDERING & INTERACTION HANDLERS
     // =========================================================================
@@ -1478,7 +1802,7 @@
 
     function generateNewQuestion() {
       const chosenType = appState.selectedType === 0
-        ? pick([1, 2, 3, 4, 5])
+        ? pick([1, 2, 3, 4, 5, 6])
         : appState.selectedType;
 
       let q;
@@ -1488,6 +1812,7 @@
         case 3: q = generateType3(); break;
         case 4: q = generateType4(); break;
         case 5: q = generateType5(); break;
+        case 6: q = generateType6(); break;
         default: q = generateType1();
       }
 
