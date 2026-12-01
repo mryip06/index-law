@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港中學文憑試數學科卷二 — 指數定律無限多項選擇題練習</title>
+  <style>
+    /* =========================================================================
+       SELF-CONTAINED STYLING (ZERO EXTERNAL CDN DEPENDENCIES FOR OFFLINE USE)
+       ========================================================================= */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-header: #0f172a;
+      --border-light: #e2e8f0;
+      --border-med: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-faint: #64748b;
+      --accent: #3730a3;
+      --accent-hover: #312e81;
+      --accent-soft: #eef2ff;
+      --accent-border: #818cf8;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fff1f2;
+      --error-border: #f43f5e;
+      --error-text: #881337;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #78350f;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Authentic HKDSE Exam Typography */
+    .dse-math {
+      font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+      font-size: 1.38rem;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+    }
+
+    .dse-math-opt {
+      font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+      font-size: 1.32rem;
+      line-height: 1.45;
+    }
+
+    .dse-math-sm {
+      font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.45;
+    }
+
+    .math-var {
+      font-style: italic;
+    }
+
+    /* Stacked Fractions */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.25rem;
+      text-align: center;
+    }
+
+    .frac-num {
+      padding: 0 0.35rem 0.12rem 0.35rem;
+      border-bottom: 1.5px solid currentColor;
+      line-height: 1.18;
+    }
+
+    .frac-den {
+      padding: 0.14rem 0.35rem 0 0.35rem;
+      line-height: 1.18;
+    }
+
+    /* Inline Fractions inside Exponents */
+    .frac-exp {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0.72em;
+      line-height: 1.05;
+      margin: 0 1px;
+    }
+
+    .frac-exp > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 2px;
+    }
+
+    .frac-exp > span:last-child {
+      padding: 0 2px;
+    }
+
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.52em;
+    }
+
+    /* Header Bar */
+    header {
+      background-color: var(--bg-header);
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .badge-paper {
+      background-color: #f59e0b;
+      color: #0f172a;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .badge-sub {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    header h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Live Scoreboard */
+    .scoreboard {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background-color: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-md);
+    }
+
+    .stat-box {
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+
+    .stat-val {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stat-val.acc {
+      color: #34d399;
+    }
+
+    .stat-val.streak {
+      color: #fbbf24;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 1.6rem;
+      background-color: #334155;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    /* Topic Filter Pills */
+    .filter-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-faint);
+    }
+
+    .kbd-hint {
+      font-size: 0.72rem;
+      color: var(--text-faint);
+    }
+
+    kbd {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-med);
+      border-radius: 4px;
+      padding: 0.05rem 0.35rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .pill-btn.active {
+      background-color: var(--bg-header);
+      border-color: var(--bg-header);
+      color: #ffffff;
+    }
+
+    /* Exam Sheet Card */
+    .exam-sheet {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    .sheet-topbar {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.75rem 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .sheet-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-mc {
+      background-color: #f3e8ff;
+      color: #6b21a8;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    .archetype-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .sheet-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .q-number {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-faint);
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 0.18rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .sheet-body {
+      padding: 1.5rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      color: var(--text-main);
+    }
+
+    /* Statements Box for Type 5 */
+    .statements-box {
+      margin-top: 0.85rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .statement-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .roman-num {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      width: 1.8rem;
+      text-align: right;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Multiple Choice 2x2 Grid */
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .mc-grid {
+        grid-template-columns: 1fr;
+      }
+      .sheet-body {
+        padding: 1.15rem;
+      }
+    }
+
+    .mc-card {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.9rem 1.1rem;
+      background-color: #ffffff;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
+      min-height: 3.6rem;
+    }
+
+    .mc-card:hover:not(:disabled) {
+      border-color: var(--accent-border);
+      background-color: var(--accent-soft);
+    }
+
+    .mc-card:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .mc-card:disabled {
+      cursor: default;
+    }
+
+    .mc-letter {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-med);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    /* Correct & Incorrect Option States */
+    .mc-card.correct {
+      border-color: var(--success-border);
+      background-color: var(--success-bg);
+    }
+
+    .mc-card.correct .mc-letter {
+      background-color: var(--success-border);
+      border-color: var(--success-border);
+      color: #ffffff;
+    }
+
+    .mc-card.wrong {
+      border-color: var(--error-border);
+      background-color: var(--error-bg);
+    }
+
+    .mc-card.wrong .mc-letter {
+      background-color: var(--error-border);
+      border-color: var(--error-border);
+      color: #ffffff;
+    }
+
+    .mc-card.dimmed {
+      opacity: 0.62;
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      display: none;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.is-correct {
+      background-color: var(--success-bg);
+      border-color: #6ee7b7;
+      color: var(--success-text);
+    }
+
+    .feedback-banner.is-wrong {
+      background-color: var(--error-bg);
+      border-color: #fda4af;
+      color: var(--error-text);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      border-color: var(--border-med);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-primary {
+      background-color: var(--bg-header);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #1e293b;
+    }
+
+    /* Solution Drawer */
+    .solution-drawer {
+      display: none;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .solution-drawer.show {
+      display: block;
+    }
+
+    .solution-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .solution-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .solution-tag {
+      font-size: 0.75rem;
+      color: var(--text-faint);
+    }
+
+    .sol-step {
+      margin-bottom: 0.45rem;
+      overflow-x: auto;
+    }
+
+    .sol-indent {
+      padding-left: 1.65rem;
+    }
+
+    .trap-note {
+      margin-top: 0.85rem;
+      padding: 0.7rem 0.9rem;
+      background-color: #eef2ff;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      color: #1e1b4b;
+    }
+
+    .stmt-verdict-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+    }
+
+    .stmt-verdict-item {
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+    }
+
+    .stmt-verdict-item.v-true {
+      background-color: var(--success-bg);
+      border-color: #a7f3d0;
+    }
+
+    .stmt-verdict-item.v-false {
+      background-color: var(--error-bg);
+      border-color: #fecdd3;
+    }
+
+    /* Exam Tip Box */
+    .tips-box {
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-lg);
+      padding: 0.95rem 1.2rem;
+      font-size: 0.85rem;
+      color: var(--amber-text);
+    }
+
+    .tips-box strong {
+      font-weight: 700;
+    }
+
+    .tips-list {
+      margin-top: 0.35rem;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頁首及即時作答統計 -->
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="badge-row">
+          <span class="badge-paper">香港中學文憑試 • 數學科必修部分</span>
+          <span class="badge-sub">卷二（多項選擇題）無限練習</span>
+        </div>
+        <h1>指數定律 — 無限試題生成器</h1>
+      </div>
+
+      <div class="scoreboard" aria-label="作答統計">
+        <div class="stat-box">
+          <div class="stat-label">得分</div>
+          <div class="stat-val" id="stat-score">0 / 0</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-label">作答數</div>
+          <div class="stat-val" id="stat-answered">0</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-label">正確率</div>
+          <div class="stat-val acc" id="stat-accuracy">—</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-label">連勝</div>
+          <div class="stat-val streak" id="stat-streak">0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主練習區 -->
+  <main>
+    <!-- 題型篩選標籤 -->
+    <section class="filter-card">
+      <div class="filter-header">
+        <span class="filter-title">題型篩選</span>
+        <span class="kbd-hint">快捷鍵：按 <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> 作答 • 按 <kbd>N</kbd> 或 <kbd>Enter</kbd> 產生下一題</span>
+      </div>
+      <div class="pill-group" id="filter-pills">
+        <button type="button" class="pill-btn" data-type="0" onclick="setTopicFilter(0)">全部題型</button>
+        <button type="button" class="pill-btn active" data-type="1" onclick="setTopicFilter(1)">題型 1：代數化簡</button>
+        <button type="button" class="pill-btn" data-type="2" onclick="setTopicFilter(2)">題型 2：化為相同底數</button>
+        <button type="button" class="pill-btn" data-type="3" onclick="setTopicFilter(3)">題型 3：代數式求值</button>
+        <button type="button" class="pill-btn" data-type="4" onclick="setTopicFilter(4)">題型 4：拆分複合底數</button>
+        <button type="button" class="pill-btn" data-type="5" onclick="setTopicFilter(5)">題型 5：I / II / III 必須正確</button>
+      </div>
+    </section>
+
+    <!-- 試卷題目卡 -->
+    <article class="exam-sheet">
+      <div class="sheet-topbar">
+        <div class="sheet-meta-left">
+          <span class="tag-mc">卷二 • 多項選擇題</span>
+          <span class="archetype-name" id="archetype-label">代數式化簡（含負指數與正指數要求）</span>
+        </div>
+        <div class="sheet-meta-right">
+          <span class="q-number" id="question-counter">第 1 題</span>
+        </div>
+      </div>
+
+      <div class="sheet-body">
+        <!-- 題目敘述 -->
+        <div class="question-text" id="question-stem"></div>
+
+        <!-- 四個可點擊選項卡（A、B、C、D） -->
+        <div class="mc-grid" id="mc-options-grid"></div>
+
+        <!-- 即時評分與陷阱提示 -->
+        <div class="feedback-banner" id="feedback-banner" role="status" aria-live="polite"></div>
+
+        <!-- 操作按鈕列 -->
+        <div class="action-bar">
+          <button type="button" class="btn btn-secondary" id="btn-toggle-solution" onclick="toggleSolution()">
+            顯示逐步詳解
+          </button>
+
+          <button type="button" class="btn btn-primary" id="btn-next" onclick="generateNewQuestion()">
+            產生新題目 &rarr;
+          </button>
+        </div>
+
+        <!-- 逐步詳解與常見陷阱解析 -->
+        <div class="solution-drawer" id="solution-drawer">
+          <div class="solution-header">
+            <span class="solution-title">逐步詳解與文憑試陷阱剖析</span>
+            <span class="solution-tag">已核對代數運算與唯一正確答案</span>
+          </div>
+          <div id="solution-content"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 文憑試卷二作答錦囊 -->
+    <section class="tips-box">
+      <strong>香港中學文憑試（HKDSE）卷二實戰技巧：</strong>
+      <ul class="tips-list">
+        <li><strong>計算機代入驗算：</strong>遇到含未知指數 <span class="dse-math-sm"><i>n</i></span>（題型 2、4）或代數變數 <span class="dse-math-sm"><i>x</i>、<i>y</i></span>（題型 1）的題目時，可把 <span class="dse-math-sm"><i>n</i> = 2</span> 或 <span class="dse-math-sm"><i>x</i> = 2、<i>y</i> = 3</span> 存入計算機，核對題目算式與四個選項是否數值相等。</li>
+        <li><strong>減去負指數要加括號：</strong>分母指數相減時切勿漏寫括號，例如 <span class="dse-math-sm"><i>a</i> − (<i>n</i> − 2) = <i>a</i> − <i>n</i> + 2</span>，避免常數項正負號出錯。</li>
+        <li><strong>反例排除法（I、II、III 題）：</strong>判斷「必須正確」時，可代入簡單正數如 <span class="dse-math-sm"><i>a</i> = 1、<i>b</i> = 1</span> 或 <span class="dse-math-sm"><i>a</i> = 4、<i>b</i> = 9</span> 測試，只要能找到反例即可立即排除該敘述。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // APPLICATION STATE & MATH FORMATTING UTILITIES
+    // =========================================================================
+    const appState = {
+      selectedType: 1, // 0 = All Mixed, 1..5 = Specific Type (Default: Type 1)
+      questionCount: 0,
+      attempted: 0,
+      correct: 0,
+      streak: 0,
+      currentQuestion: null,
+      answered: false
+    };
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function randNonZero(min, max) {
+      let val = 0;
+      while (val === 0) val = randInt(min, max);
+      return val;
+    }
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b !== 0) {
+        const t = b;
+        b = a % b;
+        a = t;
+      }
+      return a;
+    }
+
+    // Format linear expression (a*n + b) cleanly with proper minus sign
+    function fmtLinear(a, b, variable = 'n') {
+      let out = '';
+      if (a === 1) out += `<span class="math-var">${variable}</span>`;
+      else if (a === -1) out += `−<span class="math-var">${variable}</span>`;
+      else if (a !== 0) out += `${a}<span class="math-var">${variable}</span>`;
+
+      if (b > 0) {
+        out += (out ? ' + ' : '') + b;
+      } else if (b < 0) {
+        out += (out ? ' − ' : '−') + Math.abs(b);
+      }
+      return out || '0';
+    }
+
+    // Format HTML stacked fraction
+    function htmlFrac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+
+    // Format base^exp cleanly (exp === 1 omits superscript, exp === 0 returns '1')
+    function htmlPow(baseHtml, exp) {
+      if (exp === 0 || exp === '0') return '1';
+      if (exp === 1 || exp === '1') return `${baseHtml}`;
+      const cleanExp = String(exp).replace(/-/g, '−');
+      return `${baseHtml}<sup>${cleanExp}</sup>`;
+    }
+
+    // Build canonical positive-index fraction for two variables v1^e1 * v2^e2
+    function buildMonomialPositiveHtml(v1, e1, v2, e2) {
+      const num = [];
+      const den = [];
+      if (e1 > 0) num.push(htmlPow(v1, e1));
+      else if (e1 < 0) den.push(htmlPow(v1, Math.abs(e1)));
+
+      if (e2 > 0) num.push(htmlPow(v2, e2));
+      else if (e2 < 0) den.push(htmlPow(v2, Math.abs(e2)));
+
+      const numStr = num.length > 0 ? num.join('') : '1';
+      if (den.length === 0) return numStr;
+      return htmlFrac(numStr, den.join(''));
+    }
+
+    // =========================================================================
+    // 5 PROCEDURAL HKDSE PAPER 2 MC GENERATORS
+    // =========================================================================
+
+    /**
+     * TYPE 1: Algebraic Monomial Simplification with Negative Indices
+     * Example: (x^a y^b)^c / (x^d y^e)
+     * Distractors target:
+     *  - Forgetting to flip negative indices to denominator
+     *  - Sign error subtracting negative denominator powers: a*c + d instead of a*c - d
+     *  - Adding instead of multiplying power-of-a-power: (a + c) - d
+     */
+    function generateType1() {
+      const varPairs = [['x', 'y'], ['a', 'b'], ['p', 'q'], ['m', 'n']];
+      const [char1, char2] = pick(varPairs);
+      const v1 = `<span class="math-var">${char1}</span>`;
+      const v2 = `<span class="math-var">${char2}</span>`;
+
+      let a, b, c, d, e, net1, net2;
+      while (true) {
+        c = randInt(2, 4);
+        a = randNonZero(-4, 4);
+        b = randNonZero(-4, 4);
+        d = randNonZero(-5, 6);
+        e = randNonZero(-5, 6);
+        net1 = a * c - d;
+        net2 = b * c - e;
+        if (
+          net1 !== 0 &&
+          net2 !== 0 &&
+          (net1 < 0 || net2 < 0) &&
+          Math.abs(net1) <= 16 &&
+          Math.abs(net2) <= 16
+        ) {
+          break;
+        }
+      }
+
+      const numExpr = `(${htmlPow(v1, a)}${htmlPow(v2, b)})<sup>${c}</sup>`;
+      const denExpr = `${htmlPow(v1, d)}${htmlPow(v2, e)}`;
+      const questionFrac = htmlFrac(numExpr, denExpr);
+
+      const correctHtml = buildMonomialPositiveHtml(v1, net1, v2, net2);
+
+      const distractorSet = new Set();
+      const addTrap = (html) => {
+        if (html && html !== correctHtml) distractorSet.add(html);
+      };
+
+      const signErr1 = a * c + d;
+      const signErr2 = b * c + e;
+      if (signErr1 !== 0 && signErr2 !== 0) {
+        addTrap(buildMonomialPositiveHtml(v1, signErr1, v2, signErr2));
+      }
+
+      addTrap(buildMonomialPositiveHtml(v1, -net1, v2, -net2));
+      addTrap(buildMonomialPositiveHtml(v1, net1, v2, -net2));
+
+      const addPow1 = (a + c - d) || (net1 + 2);
+      const addPow2 = (b + c - e) || (net2 - 2);
+      addTrap(buildMonomialPositiveHtml(v1, addPow1, v2, addPow2));
+
+      addTrap(buildMonomialPositiveHtml(v1, net1 + 1, v2, net2 - 1));
+      addTrap(buildMonomialPositiveHtml(v1, net1 - 1, v2, net2 + 1));
+
+      const distractors = Array.from(distractorSet).slice(0, 3);
+      const rawOptions = shuffleArray([
+        { html: correctHtml, isCorrect: true },
+        ...distractors.map(h => ({ html: h, isCorrect: false }))
+      ]);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const correctLetter = letters[rawOptions.findIndex(o => o.isCorrect)];
+
+      const stemHtml = `
+        <p>化簡 <span class="dse-math">${questionFrac}</span>，並以正指數表示答案：</p>
+      `;
+
+      const solutionHtml = `
+        <div class="dse-math">
+          <div class="sol-step">${questionFrac} = ${htmlFrac(`${htmlPow(v1, a * c)}${htmlPow(v2, b * c)}`, denExpr)}</div>
+          <div class="sol-step sol-indent">= ${htmlPow(v1, `${a * c} − (${d})`)}${htmlPow(v2, `${b * c} − (${e})`)}</div>
+          <div class="sol-step sol-indent">= ${htmlPow(v1, net1)}${htmlPow(v2, net2)}</div>
+          <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+        </div>
+        <div class="trap-note">
+          <strong>文憑試常見陷阱：</strong>運用 <span class="dse-math-sm"><i>u</i><sup>−<i>k</i></sup> = ${htmlFrac('1', '<i>u</i><sup><i>k</i></sup>')}</span> 把負指數化為正指數，並留意相減負數時的符號變化（例如 <span class="dse-math-sm">${a * c} − (${d}) = ${net1}</span>）。
+        </div>
+      `;
+
+      return {
+        type: 1,
+        title: '代數式化簡（含負指數與正指數要求）',
+        stemHtml,
+        options: rawOptions.map((o, idx) => ({ letter: letters[idx], html: o.html })),
+        correctLetter,
+        solutionHtml
+      };
+    }
+
+    function generateType2() {
+      const primeFamilies = [
+        { p: 2, bases: [{ val: 4, exp: 2 }, { val: 8, exp: 3 }, { val: 16, exp: 4 }] },
+        { p: 3, bases: [{ val: 9, exp: 2 }, { val: 27, exp: 3 }, { val: 81, exp: 4 }] },
+        { p: 5, bases: [{ val: 25, exp: 2 }, { val: 125, exp: 3 }] }
+      ];
+      const family = pick(primeFamilies);
+      const p = family.p;
+
+      const b1 = pick(family.bases);
+      const b2 = pick(family.bases);
+      let b3 = pick(family.bases);
+      if (family.bases.length > 2) {
+        while (b3.val === b1.val && b3.val === b2.val) b3 = pick(family.bases);
+      }
+
+      const c1 = 1;
+      const d1 = randNonZero(-3, 3);
+      const c2 = pick([1, 2]);
+      const d2 = randNonZero(-4, 4);
+      const c3 = 1;
+      const d3 = randNonZero(-3, 3);
+
+      const exp1 = fmtLinear(c1, d1, 'n');
+      const exp2 = fmtLinear(c2, d2, 'n');
+      const exp3 = fmtLinear(c3, d3, 'n');
+
+      const k1 = b1.exp * c1;
+      const m1 = b1.exp * d1;
+      const k2 = b2.exp * c2;
+      const m2 = b2.exp * d2;
+      const k3 = b3.exp * c3;
+      const m3 = b3.exp * d3;
+
+      const totalN = k1 + k2 - k3;
+      const totalConst = m1 + m2 - m3;
+
+      const questionFrac = htmlFrac(
+        `${b1.val}<sup>${exp1}</sup> &middot; ${b2.val}<sup>${exp2}</sup>`,
+        `${b3.val}<sup>${exp3}</sup>`
+      );
+
+      const correctHtml = `${p}<sup>${fmtLinear(totalN, totalConst, 'n')}</sup>`;
+
+      const distractorSet = new Set();
+      const addTrap = (html) => {
+        if (html !== correctHtml) distractorSet.add(html);
+      };
+
+      addTrap(`${p}<sup>${fmtLinear(totalN, m1 + m2 + m3, 'n')}</sup>`);
+      addTrap(`${p}<sup>${fmtLinear(totalN, d1 + d2 - d3, 'n')}</sup>`);
+      addTrap(`${p}<sup>${fmtLinear(k1 + k2 + k3, totalConst, 'n')}</sup>`);
+      addTrap(`${p}<sup>${fmtLinear(totalN, totalConst + 2, 'n')}</sup>`);
+      addTrap(`${p}<sup>${fmtLinear(totalN, totalConst - 2, 'n')}</sup>`);
+
+      const distractors = Array.from(distractorSet).slice(0, 3);
+      const rawOptions = shuffleArray([
+        { html: correctHtml, isCorrect: true },
+        ...distractors.map(h => ({ html: h, isCorrect: false }))
+      ]);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const correctLetter = letters[rawOptions.findIndex(o => o.isCorrect)];
+
+      const exp1Expanded = fmtLinear(k1, m1, 'n');
+      const exp2Expanded = fmtLinear(k2, m2, 'n');
+      const exp3Expanded = fmtLinear(k3, m3, 'n');
+
+      const stemHtml = `
+        <p>化簡 <span class="dse-math">${questionFrac}</span>：</p>
+      `;
+
+      const solutionHtml = `
+        <div class="dse-math">
+          <div class="sol-step">${questionFrac} = ${htmlFrac(`(${p}<sup>${b1.exp}</sup>)<sup>${exp1}</sup> &middot; (${p}<sup>${b2.exp}</sup>)<sup>${exp2}</sup>`, `(${p}<sup>${b3.exp}</sup>)<sup>${exp3}</sup>`)}</div>
+          <div class="sol-step sol-indent">= ${htmlFrac(`${p}<sup>${exp1Expanded}</sup> &middot; ${p}<sup>${exp2Expanded}</sup>`, `${p}<sup>${exp3Expanded}</sup>`)}</div>
+          <div class="sol-step sol-indent">= ${p}<sup>(${exp1Expanded}) + (${exp2Expanded}) − (${exp3Expanded})</sup></div>
+          <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+        </div>
+        <div class="trap-note">
+          <strong>文憑試常見陷阱：</strong>先把各底數化為相同質底數 <span class="dse-math-sm">${p}</span>，再把指數相乘；相減分母指數時務必加上括號 <span class="dse-math-sm">−(${exp3Expanded})</span>，以免常數項符號出錯。
+        </div>
+      `;
+
+      return {
+        type: 2,
+        title: '化為相同底數（底數為 2、3 或 5）',
+        stemHtml,
+        options: rawOptions.map((o, idx) => ({ letter: letters[idx], html: o.html })),
+        correctLetter,
+        solutionHtml
+      };
+    }
+
+    function generateType3() {
+      const configs = [
+        { base: 2, k: 2, big: 4 },
+        { base: 2, k: 3, big: 8 },
+        { base: 3, k: 2, big: 9 },
+        { base: 3, k: 3, big: 27 },
+        { base: 5, k: 2, big: 25 }
+      ];
+      const { base, k, big } = pick(configs);
+
+      const isSymbolic = Math.random() < 0.45;
+      const isPlus = Math.random() < 0.4;
+
+      const fracExpHtml = `<span class="frac-exp"><span>1</span><span>${k}</span></span>`;
+      const signChar = isPlus ? '+' : '−';
+      const targetExpHtml = `<span class="math-var">x</span> ${signChar} ${fracExpHtml}<span class="math-var">y</span>`;
+      const expandedExpHtml = `${k}<span class="math-var">x</span> ${signChar} <span class="math-var">y</span>`;
+
+      if (isSymbolic) {
+        const aVar = `<span class="math-var">a</span>`;
+        const bVar = `<span class="math-var">b</span>`;
+        const aPow = `${aVar}<sup>${k}</sup>`;
+
+        const correctHtml = isPlus ? `${aPow}${bVar}` : htmlFrac(aPow, bVar);
+
+        const distractorSet = new Set();
+        const addTrap = (h) => { if (h !== correctHtml) distractorSet.add(h); };
+
+        addTrap(isPlus ? htmlFrac(aPow, bVar) : `${aPow}${bVar}`);
+        addTrap(isPlus ? `${k}${aVar} + ${bVar}` : `${k}${aVar} − ${bVar}`);
+        addTrap(isPlus ? `${aVar}${bVar}<sup>${k}</sup>` : htmlFrac(`${bVar}<sup>${k}</sup>`, aVar));
+        addTrap(isPlus ? `${aVar}${bVar}` : htmlFrac(aVar, bVar));
+
+        const distractors = Array.from(distractorSet).slice(0, 3);
+        const rawOptions = shuffleArray([
+          { html: correctHtml, isCorrect: true },
+          ...distractors.map(h => ({ html: h, isCorrect: false }))
+        ]);
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const correctLetter = letters[rawOptions.findIndex(o => o.isCorrect)];
+
+        const step3 = isPlus
+          ? `(${base}<sup><span class="math-var">x</span></sup>)<sup>${k}</sup> &middot; ${base}<sup><span class="math-var">y</span></sup>`
+          : htmlFrac(`(${base}<sup><span class="math-var">x</span></sup>)<sup>${k}</sup>`, `${base}<sup><span class="math-var">y</span></sup>`);
+
+        const stemHtml = `
+          <p>
+            已知 <span class="dse-math">${base}<sup><span class="math-var">x</span></sup> = ${aVar}</span> 及
+            <span class="dse-math">${base}<sup><span class="math-var">y</span></sup> = ${bVar}</span>，求
+            <span class="dse-math">${big}<sup>${targetExpHtml}</sup></span> 之值：
+          </p>
+        `;
+
+        const solutionHtml = `
+          <div class="dse-math">
+            <div class="sol-step">${big}<sup>${targetExpHtml}</sup> = (${base}<sup>${k}</sup>)<sup>${targetExpHtml}</sup></div>
+            <div class="sol-step sol-indent">= ${base}<sup>${expandedExpHtml}</sup></div>
+            <div class="sol-step sol-indent">= ${step3}</div>
+            <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+          </div>
+          <div class="trap-note">
+            <strong>文憑試常見陷阱：</strong>先把 <span class="dse-math-sm">${big}</span> 寫成 <span class="dse-math-sm">${base}<sup>${k}</sup></span>，再乘開指數使分式指數 <span class="dse-math-sm">${fracExpHtml}</span> 化為整數，最後才代入已知值。
+          </div>
+        `;
+
+        return {
+          type: 3,
+          title: '已知指數值求代數式值（不用計算機）',
+          stemHtml,
+          options: rawOptions.map((o, idx) => ({ letter: letters[idx], html: o.html })),
+          correctLetter,
+          solutionHtml
+        };
+      } else {
+        const pVal = pick([2, 3, 4, 5, 6]);
+        let qVal = pick([2, 3, 4, 5, 7]);
+        while (qVal === pVal) qVal = pick([2, 3, 4, 5, 7]);
+
+        const pPow = Math.pow(pVal, k);
+        let correctHtml;
+        if (isPlus) {
+          correctHtml = `${pPow * qVal}`;
+        } else {
+          const g = gcd(pPow, qVal);
+          const sn = pPow / g;
+          const sd = qVal / g;
+          correctHtml = sd === 1 ? `${sn}` : htmlFrac(sn, sd);
+        }
+
+        const distractorSet = new Set();
+        const addTrap = (h) => { if (h !== correctHtml) distractorSet.add(h); };
+
+        if (isPlus) {
+          const g = gcd(pPow, qVal);
+          const sn = pPow / g;
+          const sd = qVal / g;
+          addTrap(sd === 1 ? `${sn}` : htmlFrac(sn, sd));
+        } else {
+          addTrap(`${pPow * qVal}`);
+        }
+
+        const gFlip = gcd(qVal, pPow);
+        const fn = qVal / gFlip;
+        const fd = pPow / gFlip;
+        addTrap(fd === 1 ? `${fn}` : htmlFrac(fn, fd));
+
+        const linTrap = isPlus ? (k * pVal + qVal) : (k * pVal - qVal);
+        if (linTrap > 0) addTrap(`${linTrap}`);
+
+        if (isPlus) {
+          addTrap(`${pVal * qVal}`);
+        } else {
+          const gSimple = gcd(pVal, qVal);
+          addTrap(qVal / gSimple === 1 ? `${pVal / gSimple}` : htmlFrac(pVal / gSimple, qVal / gSimple));
+        }
+
+        addTrap(`${pPow + qVal}`);
+
+        const distractors = Array.from(distractorSet).slice(0, 3);
+        const rawOptions = shuffleArray([
+          { html: correctHtml, isCorrect: true },
+          ...distractors.map(h => ({ html: h, isCorrect: false }))
+        ]);
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const correctLetter = letters[rawOptions.findIndex(o => o.isCorrect)];
+
+        const step3 = isPlus
+          ? `(${base}<sup><span class="math-var">x</span></sup>)<sup>${k}</sup> &middot; ${base}<sup><span class="math-var">y</span></sup>`
+          : htmlFrac(`(${base}<sup><span class="math-var">x</span></sup>)<sup>${k}</sup>`, `${base}<sup><span class="math-var">y</span></sup>`);
+
+        const step4 = isPlus
+          ? `${pVal}<sup>${k}</sup> &middot; ${qVal}`
+          : htmlFrac(`${pVal}<sup>${k}</sup>`, `${qVal}`);
+
+        const stemHtml = `
+          <p>
+            已知 <span class="dse-math">${base}<sup><span class="math-var">x</span></sup> = ${pVal}</span> 及
+            <span class="dse-math">${base}<sup><span class="math-var">y</span></sup> = ${qVal}</span>，不用計算機求
+            <span class="dse-math">${big}<sup>${targetExpHtml}</sup></span> 之值：
+          </p>
+        `;
+
+        const solutionHtml = `
+          <div class="dse-math">
+            <div class="sol-step">${big}<sup>${targetExpHtml}</sup> = (${base}<sup>${k}</sup>)<sup>${targetExpHtml}</sup></div>
+            <div class="sol-step sol-indent">= ${base}<sup>${expandedExpHtml}</sup></div>
+            <div class="sol-step sol-indent">= ${step3}</div>
+            <div class="sol-step sol-indent">= ${step4}</div>
+            <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+          </div>
+          <div class="trap-note">
+            <strong>文憑試常見陷阱：</strong>必須先將 <span class="dse-math-sm">${big}</span> 化為 <span class="dse-math-sm">${base}<sup>${k}</sup></span> 並重組為 <span class="dse-math-sm">${base}<sup><span class="math-var">x</span></sup></span> 與 <span class="dse-math-sm">${base}<sup><span class="math-var">y</span></sup></span>，切勿直接把數值當作 <span class="dse-math-sm"><i>x</i></span> 或 <span class="dse-math-sm"><i>y</i></span>。
+          </div>
+        `;
+
+        return {
+          type: 3,
+          title: '已知指數值求代數式值（不用計算機）',
+          stemHtml,
+          options: rawOptions.map((o, idx) => ({ letter: letters[idx], html: o.html })),
+          correctLetter,
+          solutionHtml
+        };
+      }
+    }
+
+    function generateType4() {
+      const basePairs = [
+        { p: 2, q: 3, prod: 6 },
+        { p: 2, q: 5, prod: 10 },
+        { p: 3, q: 5, prod: 15 },
+        { p: 2, q: 7, prod: 14 },
+        { p: 3, q: 7, prod: 21 }
+      ];
+      const { p, q, prod } = pick(basePairs);
+
+      const a = pick([0, 1, -1]);
+      const b = randNonZero(-3, 2);
+      const diff = pick([0, 0, 1, 2]);
+      const swapExtraToQ = Math.random() < 0.4;
+
+      const expQConst = swapExtraToQ ? (a - b + diff) : (a - b);
+      const expPConst = swapExtraToQ ? (a - b) : (a - b + diff);
+      const c = a - expPConst;
+      const actualB = a - expQConst;
+
+      const numExpStr = fmtLinear(2, a, 'n');
+      const denQExpStr = fmtLinear(1, actualB, 'n');
+      const denPExpStr = fmtLinear(1, c, 'n');
+
+      const questionFrac = htmlFrac(
+        `${prod}<sup>${numExpStr}</sup>`,
+        `${q}<sup>${denQExpStr}</sup> &middot; ${p}<sup>${denPExpStr}</sup>`
+      );
+
+      const commonConst = Math.min(expPConst, expQConst);
+      const commonExpStr = fmtLinear(1, commonConst, 'n');
+
+      let correctHtml;
+      if (diff === 0) {
+        correctHtml = `${prod}<sup>${commonExpStr}</sup>`;
+      } else {
+        const extraPrime = swapExtraToQ ? q : p;
+        const coeff = Math.pow(extraPrime, diff);
+        correctHtml = `${coeff} &middot; ${prod}<sup>${commonExpStr}</sup>`;
+      }
+
+      const distractorSet = new Set();
+      const addTrap = (h) => { if (h !== correctHtml) distractorSet.add(h); };
+
+      const signTrapConst = a + actualB;
+      const signTrapExp = fmtLinear(1, signTrapConst, 'n');
+      if (diff === 0) {
+        addTrap(`${prod}<sup>${signTrapExp}</sup>`);
+      } else {
+        const extraPrime = swapExtraToQ ? q : p;
+        addTrap(`${Math.pow(extraPrime, diff)} &middot; ${prod}<sup>${signTrapExp}</sup>`);
+      }
+
+      const altConst = commonConst + 1;
+      addTrap(`${prod}<sup>${fmtLinear(1, altConst, 'n')}</sup>`);
+      addTrap(`${prod * 2}<sup>${commonExpStr}</sup>`);
+      addTrap(`${prod}<sup>${fmtLinear(1, commonConst - 1, 'n')}</sup>`);
+      addTrap(`${prod}<sup>${fmtLinear(1, commonConst + 2, 'n')}</sup>`);
+
+      const distractors = Array.from(distractorSet).slice(0, 3);
+      const rawOptions = shuffleArray([
+        { html: correctHtml, isCorrect: true },
+        ...distractors.map(h => ({ html: h, isCorrect: false }))
+      ]);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const correctLetter = letters[rawOptions.findIndex(o => o.isCorrect)];
+
+      const pFinalExp = fmtLinear(1, expPConst, 'n');
+      const qFinalExp = fmtLinear(1, expQConst, 'n');
+
+      const stemHtml = `
+        <p>化簡 <span class="dse-math">${questionFrac}</span>：</p>
+      `;
+
+      const solutionHtml = `
+        <div class="dse-math">
+          <div class="sol-step">${questionFrac} = ${htmlFrac(`(${p} &middot; ${q})<sup>${numExpStr}</sup>`, `${p}<sup>${denPExpStr}</sup> &middot; ${q}<sup>${denQExpStr}</sup>`)}</div>
+          <div class="sol-step sol-indent">= ${htmlFrac(`${p}<sup>${numExpStr}</sup> &middot; ${q}<sup>${numExpStr}</sup>`, `${p}<sup>${denPExpStr}</sup> &middot; ${q}<sup>${denQExpStr}</sup>`)}</div>
+          <div class="sol-step sol-indent">= ${p}<sup>(${numExpStr}) − (${denPExpStr})</sup> &middot; ${q}<sup>(${numExpStr}) − (${denQExpStr})</sup></div>
+          <div class="sol-step sol-indent">= ${p}<sup>${pFinalExp}</sup> &middot; ${q}<sup>${qFinalExp}</sup></div>
+          <div class="sol-step sol-indent" style="font-weight:700; color:#3730a3;">= ${correctHtml}</div>
+        </div>
+        <div class="trap-note">
+          <strong>文憑試常見陷阱：</strong>先將複合底數 <span class="dse-math-sm">${prod}</span> 拆分為 <span class="dse-math-sm">${p} &times; ${q}</span>，分別計算各質因數相除後的指數，再把相同指數的 <span class="dse-math-sm">${p}<sup>${commonExpStr}</sup> &middot; ${q}<sup>${commonExpStr}</sup></span> 合併為 <span class="dse-math-sm">${prod}<sup>${commonExpStr}</sup></span>。
+        </div>
+      `;
+
+      return {
+        type: 4,
+        title: '拆分複合底數',
+        stemHtml,
+        options: rawOptions.map((o, idx) => ({ letter: letters[idx], html: o.html })),
+        correctLetter,
+        solutionHtml
+      };
+    }
+
+    function generateType5() {
+      const m = randInt(2, 4);
+      const n = randInt(2, 5);
+      const k = randInt(2, 3);
+      const r = pick([2, 3]);
+
+      const aVar = `<span class="math-var">a</span>`;
+      const bVar = `<span class="math-var">b</span>`;
+
+      const trueStatements = [
+        {
+          html: `${htmlFrac(`${aVar}<sup>${m}</sup>`, `${bVar}<sup>−${n}</sup>`)} = ${aVar}<sup>${m}</sup>${bVar}<sup>${n}</sup>`,
+          reason: `除以 <span class="math-var">b</span><sup>−${n}</sup> 等於乘以 <span class="math-var">b</span><sup>${n}</sup>，敘述正確。`
+        },
+        {
+          html: `(${aVar}<sup>${m}</sup>${bVar})<sup>${k}</sup> = ${aVar}<sup>${m * k}</sup>${bVar}<sup>${k}</sup>`,
+          reason: `乘積的冪可分配至各因數：(<span class="math-var">a</span><sup>${m}</sup>)<sup>${k}</sup><span class="math-var">b</span><sup>${k}</sup> = <span class="math-var">a</span><sup>${m * k}</sup><span class="math-var">b</span><sup>${k}</sup>，敘述正確。`
+        },
+        {
+          html: `(${aVar}${bVar})<sup>−${k}</sup> = ${htmlFrac('1', `${aVar}<sup>${k}</sup>${bVar}<sup>${k}</sup>`)}`,
+          reason: `(<span class="math-var">ab</span>)<sup>−${k}</sup> = <span class="math-var">a</span><sup>−${k}</sup><span class="math-var">b</span><sup>−${k}</sup> = ${htmlFrac('1', `<span class="math-var">a</span><sup>${k}</sup><span class="math-var">b</span><sup>${k}</sup>`)}，敘述正確。`
+        },
+        {
+          html: `${htmlFrac(`${aVar}<sup>−${m}</sup>`, `${bVar}<sup>−${n}</sup>`)} = ${htmlFrac(`${bVar}<sup>${n}</sup>`, `${aVar}<sup>${m}</sup>`)}`,
+          reason: `分子與分母的負指數移至對面後皆變為正指數，敘述正確。`
+        },
+        {
+          html: `(${aVar}<sup>${r * m}</sup>${bVar}<sup>${r * n}</sup>)<sup><span class="frac-exp"><span>1</span><span>${r}</span></span></sup> = ${aVar}<sup>${m}</sup>${bVar}<sup>${n}</sup>`,
+          reason: `由於 <span class="math-var">a、b</span> 均為正實數，各指數乘以 <span class="frac-exp"><span>1</span><span>${r}</span></span> 後得 <span class="math-var">a</span><sup>${m}</sup><span class="math-var">b</span><sup>${n}</sup>，敘述正確。`
+        }
+      ];
+
+      const falseStatements = [
+        {
+          html: `(${aVar} + ${bVar})<sup>−1</sup> = ${aVar}<sup>−1</sup> + ${bVar}<sup>−1</sup>`,
+          reason: `負指數不能分配於加法上：(<span class="math-var">a</span> + <span class="math-var">b</span>)<sup>−1</sup> = ${htmlFrac('1', '<span class="math-var">a</span> + <span class="math-var">b</span>')} &ne; ${htmlFrac('1', '<span class="math-var">a</span>')} + ${htmlFrac('1', '<span class="math-var">b</span>')}（例如代入 <span class="math-var">a</span> = 1、<span class="math-var">b</span> = 1，左方為 ${htmlFrac('1', '2')}，右方為 2）。`
+        },
+        {
+          html: `(${aVar} + ${bVar})<sup><span class="frac-exp"><span>1</span><span>${r}</span></span></sup> = ${aVar}<sup><span class="frac-exp"><span>1</span><span>${r}</span></span></sup> + ${bVar}<sup><span class="frac-exp"><span>1</span><span>${r}</span></span></sup>`,
+          reason: `分式指數（根式）不能分配於加法上（例如代入 <span class="math-var">a</span> = 1、<span class="math-var">b</span> = 1，左方為 2<sup><span class="frac-exp"><span>1</span><span>${r}</span></span></sup>，右方為 2）。`
+        },
+        {
+          html: `(${aVar}<sup>${m}</sup>)<sup>${n}</sup> = ${aVar}<sup>${m + n}</sup>`,
+          reason: `冪的乘方應將指數相乘得 <span class="math-var">a</span><sup>${m * n}</sup>，而非相加得 <span class="math-var">a</span><sup>${m + n}</sup>。`
+        },
+        {
+          html: `${aVar}<sup>${m}</sup> &middot; ${aVar}<sup>${n}</sup> = ${aVar}<sup>${m * n}</sup>`,
+          reason: `同底數相乘應將指數相加得 <span class="math-var">a</span><sup>${m + n}</sup>，而非相乘得 <span class="math-var">a</span><sup>${m * n}</sup>。`
+        },
+        {
+          html: `${k}${aVar}<sup>−1</sup> = ${htmlFrac('1', `${k}${aVar}`)}`,
+          reason: `指數 −1 只作用於 <span class="math-var">a</span>，故 ${k}<span class="math-var">a</span><sup>−1</sup> = ${htmlFrac(`${k}`, '<span class="math-var">a</span>')}，而非 ${htmlFrac('1', `${k}<span class="math-var">a</span>`)}。`
+        }
+      ];
+
+      const pickedTrue = shuffleArray(trueStatements);
+      const pickedFalse = shuffleArray(falseStatements);
+
+      const useTwoTrue = Math.random() < 0.55;
+      const selectedStatements = shuffleArray(
+        useTwoTrue
+          ? [
+              { ...pickedTrue[0], isTrue: true },
+              { ...pickedTrue[1], isTrue: true },
+              { ...pickedFalse[0], isTrue: false }
+            ]
+          : [
+              { ...pickedTrue[0], isTrue: true },
+              { ...pickedFalse[0], isTrue: false },
+              { ...pickedFalse[1], isTrue: false }
+            ]
+      );
+
+      const numerals = ['I', 'II', 'III'];
+      const trueRomans = [];
+      selectedStatements.forEach((st, i) => {
+        if (st.isTrue) trueRomans.push(numerals[i]);
+      });
+
+      const correctText = trueRomans.length === 1
+        ? `只有 ${trueRomans[0]}`
+        : `只有 ${trueRomans[0]} 及 ${trueRomans[1]}`;
+
+      const canonicalOrder = [
+        '只有 I',
+        '只有 II',
+        '只有 III',
+        '只有 I 及 II',
+        '只有 I 及 III',
+        '只有 II 及 III',
+        'I、II 及 III'
+      ];
+
+      const distractorTexts = shuffleArray(canonicalOrder.filter(t => t !== correctText)).slice(0, 3);
+      const finalTexts = [correctText, ...distractorTexts].sort(
+        (x, y) => canonicalOrder.indexOf(x) - canonicalOrder.indexOf(y)
+      );
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const correctLetter = letters[finalTexts.indexOf(correctText)];
+
+      const stemHtml = `
+        <p>若 <span class="dse-math"><span class="math-var">a</span></span> 及 <span class="dse-math"><span class="math-var">b</span></span> 均為正實數，下列哪項敘述<strong>必須正確</strong>？</p>
+        <div class="statements-box">
+          ${selectedStatements.map((st, idx) => `
+            <div class="statement-row">
+              <span class="roman-num">${numerals[idx]}.</span>
+              <span class="dse-math">${st.html}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const solutionHtml = `
+        <div style="font-weight:700; color:#065f46; margin-bottom:0.4rem;">
+          正確答案：${correctLetter}（${correctText}）
+        </div>
+        <ul class="stmt-verdict-list">
+          ${selectedStatements.map((st, idx) => `
+            <li class="stmt-verdict-item ${st.isTrue ? 'v-true' : 'v-false'}">
+              <strong>${numerals[idx]} ${st.isTrue ? '正確' : '不正確'}：</strong>
+              <span class="dse-math-sm" style="margin-left:0.35rem;">${st.reason}</span>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+
+      return {
+        type: 5,
+        title: 'I / II / III 必須正確判斷題',
+        stemHtml,
+        options: finalTexts.map((txt, idx) => ({ letter: letters[idx], html: txt, isPlainText: true })),
+        correctLetter,
+        solutionHtml
+      };
+    }
+
+    // =========================================================================
+    // UI RENDERING & INTERACTION HANDLERS
+    // =========================================================================
+
+    function setTopicFilter(typeId) {
+      appState.selectedType = typeId;
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        const btnType = parseInt(btn.getAttribute('data-type'), 10);
+        btn.classList.toggle('active', btnType === typeId);
+      });
+      generateNewQuestion();
+    }
+
+    function generateNewQuestion() {
+      const chosenType = appState.selectedType === 0
+        ? pick([1, 2, 3, 4, 5])
+        : appState.selectedType;
+
+      let q;
+      switch (chosenType) {
+        case 1: q = generateType1(); break;
+        case 2: q = generateType2(); break;
+        case 3: q = generateType3(); break;
+        case 4: q = generateType4(); break;
+        case 5: q = generateType5(); break;
+        default: q = generateType1();
+      }
+
+      appState.questionCount += 1;
+      appState.currentQuestion = q;
+      appState.answered = false;
+
+      document.getElementById('archetype-label').textContent = q.title;
+      document.getElementById('question-counter').textContent = `第 ${appState.questionCount} 題`;
+
+      document.getElementById('question-stem').innerHTML = q.stemHtml;
+
+      const grid = document.getElementById('mc-options-grid');
+      grid.innerHTML = q.options.map(opt => `
+        <button
+          type="button"
+          class="mc-card"
+          id="mc-card-${opt.letter}"
+          onclick="handleOptionClick('${opt.letter}')"
+        >
+          <span class="mc-letter">${opt.letter}</span>
+          <span class="${opt.isPlainText ? '' : 'dse-math-opt'}" style="${opt.isPlainText ? 'font-weight:600; font-size:1rem;' : ''}">
+            ${opt.html}
+          </span>
+        </button>
+      `).join('');
+
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner';
+      fb.innerHTML = '';
+
+      const drawer = document.getElementById('solution-drawer');
+      drawer.classList.remove('show');
+      document.getElementById('solution-content').innerHTML = q.solutionHtml;
+      document.getElementById('btn-toggle-solution').textContent = '顯示逐步詳解';
+    }
+
+    function handleOptionClick(chosenLetter) {
+      if (appState.answered || !appState.currentQuestion) return;
+      appState.answered = true;
+
+      const q = appState.currentQuestion;
+      const isCorrect = chosenLetter === q.correctLetter;
+
+      appState.attempted += 1;
+      if (isCorrect) {
+        appState.correct += 1;
+        appState.streak += 1;
+      } else {
+        appState.streak = 0;
+      }
+
+      document.getElementById('stat-score').textContent = `${appState.correct} / ${appState.attempted}`;
+      document.getElementById('stat-answered').textContent = `${appState.attempted}`;
+      const accPct = Math.round((appState.correct / appState.attempted) * 100);
+      document.getElementById('stat-accuracy').textContent = `${accPct}%`;
+      document.getElementById('stat-streak').textContent = `${appState.streak}`;
+
+      q.options.forEach(opt => {
+        const card = document.getElementById(`mc-card-${opt.letter}`);
+        card.disabled = true;
+        if (opt.letter === q.correctLetter) {
+          card.classList.add('correct');
+        } else if (opt.letter === chosenLetter && !isCorrect) {
+          card.classList.add('wrong');
+        } else {
+          card.classList.add('dimmed');
+        }
+      });
+
+      const fb = document.getElementById('feedback-banner');
+      fb.className = `feedback-banner show ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+      if (isCorrect) {
+        fb.innerHTML = `
+          <div class="feedback-title">✓ 答對了！選項 ${q.correctLetter} 正確。</div>
+          <div>表現出色！按 <strong>產生新題目</strong>（或快捷鍵 <kbd>N</kbd>）繼續挑戰連勝。</div>
+        `;
+      } else {
+        fb.innerHTML = `
+          <div class="feedback-title">✗ 答錯了 — 你選擇了 ${chosenLetter}，正確答案為 ${q.correctLetter}。</div>
+          <div>請參閱下方逐步詳解，了解文憑試常見的符號或指數運算陷阱。</div>
+        `;
+        document.getElementById('solution-drawer').classList.add('show');
+        document.getElementById('btn-toggle-solution').textContent = '隱藏逐步詳解';
+      }
+    }
+
+    function toggleSolution() {
+      const drawer = document.getElementById('solution-drawer');
+      const btn = document.getElementById('btn-toggle-solution');
+      const isShowing = drawer.classList.toggle('show');
+      btn.textContent = isShowing ? '隱藏逐步詳解' : '顯示逐步詳解';
+    }
+
+    function handleOptionClick(chosenLetter) {
+      if (appState.answered || !appState.currentQuestion) return;
+      appState.answered = true;
+
+      const q = appState.currentQuestion;
+      const isCorrect = chosenLetter === q.correctLetter;
+
+      // Update Score & Streak
+      appState.attempted += 1;
+      if (isCorrect) {
+        appState.correct += 1;
+        appState.streak += 1;
+      } else {
+        appState.streak = 0;
+      }
+
+      document.getElementById('stat-score').textContent = `${appState.correct} / ${appState.attempted}`;
+      const accPct = Math.round((appState.correct / appState.attempted) * 100);
+      document.getElementById('stat-accuracy').textContent = `${accPct}%`;
+      document.getElementById('stat-streak').textContent = `${appState.streak}`;
+
+      // Style Option Cards & Lock Further Clicks
+      q.options.forEach(opt => {
+        const card = document.getElementById(`mc-card-${opt.letter}`);
+        card.disabled = true;
+        if (opt.letter === q.correctLetter) {
+          card.classList.add('correct');
+        } else if (opt.letter === chosenLetter && !isCorrect) {
+          card.classList.add('wrong');
+        } else {
+          card.classList.add('dimmed');
+        }
+      });
+
+      // Display Instant Feedback Banner
+      const fb = document.getElementById('feedback-banner');
+      fb.className = `feedback-banner show ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+      if (isCorrect) {
+        fb.innerHTML = `
+          <div class="feedback-title">✓ Correct! Option ${q.correctLetter} is right.</div>
+          <div>Nice work. Click <strong>Generate New Question</strong> (or press <kbd>N</kbd>) to keep your streak going.</div>
+        `;
+      } else {
+        fb.innerHTML = `
+          <div class="feedback-title">✗ Incorrect — You selected ${chosenLetter}, but the correct answer is ${q.correctLetter}.</div>
+          <div>Review the step-by-step working below to see how the DSE distractor trap works.</div>
+        `;
+        // Automatically open solution drawer on incorrect answer for immediate learning
+        document.getElementById('solution-drawer').classList.add('show');
+        document.getElementById('btn-toggle-solution').textContent = 'Hide Step-by-Step Solution';
+      }
+    }
+
+    function toggleSolution() {
+      const drawer = document.getElementById('solution-drawer');
+      const btn = document.getElementById('btn-toggle-solution');
+      const isShowing = drawer.classList.toggle('show');
+      btn.textContent = isShowing ? 'Hide Step-by-Step Solution' : 'Show Step-by-Step Solution';
+    }
+
+    // Keyboard Shortcuts: A/B/C/D to answer, N or Enter for Next Question
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        e.preventDefault();
+        handleOptionClick(key);
+      } else if (key === 'N' || key === 'ENTER') {
+        // Avoid double-triggering if focus is already on a button
+        if (document.activeElement && document.activeElement.tagName === 'BUTTON' && key === 'ENTER') {
+          return;
+        }
+        e.preventDefault();
+        generateNewQuestion();
+      }
+    });
+
+    // Initialize first question on load
+    window.addEventListener('DOMContentLoaded', () => {
+      generateNewQuestion();
+    });
+  </script>
+</body>
+</html>
